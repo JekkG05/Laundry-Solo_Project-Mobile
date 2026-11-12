@@ -1,9 +1,9 @@
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
-import { router } from "expo-router";
 import { styles } from "../constants/styles";
 import { services } from "../data/services";
-import { ServiceType, LaundryService } from "../types";
+import { LaundryService, ServiceType } from "../types";
 
 type FilterType = "semua" | ServiceType;
 
