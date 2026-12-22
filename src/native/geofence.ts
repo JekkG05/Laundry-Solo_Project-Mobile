@@ -1,0 +1,4 @@
+import * as TaskManager from 'expo-task-manager';import * as Location from 'expo-location';import AsyncStorage from '@react-native-async-storage/async-storage';import Constants from 'expo-constants';
+export const GEOFENCE='laundry-outlet-geofence';
+if(Constants.executionEnvironment!=='storeClient')TaskManager.defineTask(GEOFENCE,async({data,error})=>{if(error)return;const event=data as {eventType:Location.GeofencingEventType};await AsyncStorage.setItem('last-geofence-event',event.eventType===Location.GeofencingEventType.Enter?'Masuk area outlet':'Keluar area outlet');});
+export async function stopGeofence(){if(Constants.executionEnvironment!=='storeClient'&&process.env.EXPO_PUBLIC_BACKGROUND_GEOFENCE==='true'&&await Location.hasStartedGeofencingAsync(GEOFENCE))await Location.stopGeofencingAsync(GEOFENCE);}

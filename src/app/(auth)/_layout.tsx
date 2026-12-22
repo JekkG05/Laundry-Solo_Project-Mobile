@@ -1,0 +1,2 @@
+import {Stack,Redirect} from 'expo-router';import {useApp} from '../../context';import {useColors} from '../../components/ui';
+export default function AuthLayout(){const {session,ready}=useApp();const c=useColors();if(ready&&session)return <Redirect href="/home"/>;return <Stack screenOptions={{headerTintColor:c.ink,headerStyle:{backgroundColor:c.surface}}}><Stack.Screen name="login" options={{headerShown:false}}/><Stack.Screen name="register" options={{title:'Daftar'}}/><Stack.Screen name="forgot-password" options={{title:'Lupa kata sandi'}}/></Stack>}

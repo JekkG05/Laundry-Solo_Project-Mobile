@@ -1,32 +1,8 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
-import * as SplashScreen from "expo-splash-screen";
-import { useColorScheme } from "react-native";
-
-import { AnimatedSplashOverlay } from "@/components/animated-icon";
-
-SplashScreen.preventAutoHideAsync();
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: "#0f766e" },
-          headerTintColor: "#ffffff",
-          headerTitleStyle: { fontWeight: "700" },
-          contentStyle: { backgroundColor: "#e0f2fe" },
-        }}
-      >
-        <Stack.Screen name="index" options={{ title: "Laundry Solo" }} />
-        <Stack.Screen name="explore" options={{ title: "Tentang Aplikasi" }} />
-        <Stack.Screen name="weather" options={{ title: "Cuaca Solo • Modul 3" }} />
-        <Stack.Screen name="service/[id]" options={{ title: "Detail Layanan" }} />
-        <Stack.Screen name="order" options={{ title: "Buat Pesanan" }} />
-        <Stack.Screen name="confirmation" options={{ title: "Pesanan Berhasil" }} />
-      </Stack>
-    </ThemeProvider>
-  );
-}
+import {Stack} from 'expo-router';
+import {Provider} from '../context';
+import {useColors} from '../components/ui';
+import {StatusBar} from 'expo-status-bar';
+import {NotificationRouter} from '../native/notifications';
+import '../native/geofence';
+function Nav(){const c=useColors();return <><StatusBar style="auto"/><NotificationRouter/><Stack screenOptions={{headerStyle:{backgroundColor:c.surface},headerTintColor:c.ink,contentStyle:{backgroundColor:c.bg},headerShadowVisible:false}}><Stack.Screen name="index" options={{headerShown:false}}/><Stack.Screen name="onboarding" options={{headerShown:false}}/><Stack.Screen name="(auth)" options={{headerShown:false}}/><Stack.Screen name="(protected)" options={{headerShown:false}}/></Stack></>}
+export default function Root(){return <Provider><Nav/></Provider>}
